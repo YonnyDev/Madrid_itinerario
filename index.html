@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#090E1C">
+  <title>Madrid 2026–2027 · Guía de Viaje Interactiva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================================
+       VARIABLES Y TEMAS (Dark Glassmorphism / Light High Contrast)
+       ===================================================================== */
+    :root {
+      --bg: #090E1C;
+      --bg-grad: radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 36%),
+                 radial-gradient(circle at 88% 12%, rgba(244, 185, 66, 0.12), transparent 34%),
+                 radial-gradient(circle at 50% 95%, rgba(52, 211, 153, 0.08), transparent 40%);
+      --surface: rgba(17, 25, 46, 0.68);
+      --surface-solid: #11192E;
+      --surface-hover: rgba(28, 40, 72, 0.85);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(244, 185, 66, 0.42);
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --text-soft: #CBD5E1;
+
+      --gold: #F4B942;
+      --gold-bg: rgba(244, 185, 66, 0.14);
+      --blue: #38BDF8;
+      --blue-bg: rgba(56, 189, 248, 0.14);
+      --green: #34D399;
+      --green-bg: rgba(52, 211, 153, 0.14);
+      --coral: #FB7185;
+      --coral-bg: rgba(251, 113, 133, 0.14);
+
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --radius-xs: 8px;
+      --nav-height: 68px;
+      --font-head: 'Montserrat', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg: #F4F7FB;
+      --bg-grad: radial-gradient(circle at 12% 8%, rgba(2, 132, 199, 0.08), transparent 36%),
+                 radial-gradient(circle at 88% 12%, rgba(217, 119, 6, 0.08), transparent 34%);
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #FFFFFF;
+      --surface-hover: #F8FAFC;
+      --border: rgba(15, 23, 42, 0.14);
+      --border-strong: rgba(180, 83, 9, 0.45);
+      --text: #0F172A;
+      --text-muted: #475569;
+      --text-soft: #1E293B;
+
+      --gold: #B45309;
+      --gold-bg: rgba(217, 119, 6, 0.12);
+      --blue: #0369A1;
+      --blue-bg: rgba(2, 132, 199, 0.12);
+      --green: #047857;
+      --green-bg: rgba(5, 150, 105, 0.12);
+      --coral: #BE123C;
+      --coral-bg: rgba(225, 29, 72, 0.10);
+
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    /* =====================================================================
+       RESET Y BASE
+       ===================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .kpi-val, .font-head {
+      font-family: var(--font-head);
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    p { margin: 0; line-height: 1.5; }
+    button, input, select { font-family: var(--font-body); }
+    button { cursor: pointer; border: none; background: none; color: inherit; }
+    .svg-icon {
+      width: 20px; height: 20px; flex-shrink: 0;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .svg-icon.sm { width: 16px; height: 16px; }
+    .svg-icon.lg { width: 24px; height: 24px; }
+
+    /* =====================================================================
+       LAYOUT PRINCIPAL Y NAVEGACIÓN (Mobile Bottom / Desktop Top)
+       ===================================================================== */
+    .app-header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1120px; margin: 0 auto;
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: var(--gold-bg); border: 1px solid var(--border-strong);
+      display: grid; place-items: center; color: var(--gold);
+    }
+    .brand-title { font-size: 1.05rem; font-weight: 800; line-height: 1.15; }
+    .brand-sub { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+
+    .header-controls { display: flex; align-items: center; gap: 8px; }
+    .traveler-pill {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--surface-solid); border: 1px solid var(--border);
+      padding: 4px 8px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+    }
+    .traveler-btn {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--blue-bg); color: var(--blue);
+      display: grid; place-items: center; font-weight: 800; font-size: 0.95rem;
+      transition: transform 0.15s;
+    }
+    .traveler-btn:active { transform: scale(0.92); }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 12px;
+      background: var(--surface-solid); border: 1px solid var(--border);
+      display: grid; place-items: center; color: var(--text);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .icon-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Desktop Top Tabs */
+    .desktop-nav { display: none; gap: 6px; padding: 0 16px 10px; max-width: 1120px; margin: 0 auto; }
+    .nav-tab {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 14px; border-radius: 12px;
+      font-size: 0.85rem; font-weight: 700; color: var(--text-muted);
+      transition: all 0.2s;
+    }
+    .nav-tab:hover { color: var(--text); background: var(--surface-hover); }
+    .nav-tab.active { color: var(--gold); background: var(--gold-bg); border: 1px solid var(--border-strong); }
+
+    /* Mobile Bottom Nav */
+    .mobile-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      height: var(--nav-height);
+      background: var(--surface-solid);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .mobile-nav button {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      font-size: 0.68rem; font-weight: 700; color: var(--text-muted);
+      transition: color 0.15s;
+    }
+    .mobile-nav button.active { color: var(--gold); }
+
+    .app-main {
+      max-width: 1120px; margin: 0 auto;
+      padding: 16px 16px calc(var(--nav-height) + 28px);
+    }
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (min-width: 860px) {
+      .desktop-nav { display: flex; }
+      .mobile-nav { display: none; }
+      .app-main { padding: 22px 24px 48px; }
+    }
+
+    /* =====================================================================
+       COMPONENTES COMUNES (Cards, Badges, Chips, Buttons)
+       ===================================================================== */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-sm { padding: 12px 14px; border-radius: var(--radius-sm); }
+    .section-title {
+      font-size: 1.08rem; font-weight: 800;
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 12px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-kpis { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    }
+    @media (min-width: 960px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; white-space: nowrap;
+    }
+    .badge.gold { background: var(--gold-bg); color: var(--gold); }
+    .badge.blue { background: var(--blue-bg); color: var(--blue); }
+    .badge.green { background: var(--green-bg); color: var(--green); }
+    .badge.coral { background: var(--coral-bg); color: var(--coral); }
+    .badge.neutral { background: rgba(148,163,184,0.14); color: var(--text-soft); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 10px;
+      font-size: 0.82rem; font-weight: 700;
+      transition: all 0.18s;
+    }
+    .btn-primary { background: var(--gold); color: #090E1C; }
+    [data-theme="light"] .btn-primary { color: #FFFFFF; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-outline { border: 1px solid var(--border); background: var(--surface-solid); color: var(--text); }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-coral { background: var(--coral-bg); color: var(--coral); border: 1px solid rgba(251,113,133,0.3); }
+
+    .chips-row {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .chips-row::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0; padding: 7px 13px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700;
+      background: var(--surface-solid); border: 1px solid var(--border); color: var(--text-muted);
+      transition: all 0.18s;
+    }
+    .chip.active { background: var(--blue-bg); border-color: var(--blue); color: var(--blue); }
+
+    /* Progress & KPIs */
+    .progress-wrap { margin-bottom: 14px; }
+    .progress-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; font-weight: 700; margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
+    .progress-track { height: 8px; border-radius: 999px; background: rgba(148,163,184,0.18); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--blue), var(--green)); transition: width 0.35s ease; }
+
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .kpi-label { font-size: 0.72rem; color: var(--text-muted); font-weight: 700; display: flex; align-items: center; gap: 5px; }
+    .kpi-val { font-size: 1.28rem; font-weight: 800; }
+    .kpi-sub { font-size: 0.72rem; color: var(--text-muted); }
+
+    /* Day Selector */
+    .day-pill {
+      flex-shrink: 0; min-width: 102px;
+      padding: 10px 12px; border-radius: var(--radius-sm);
+      background: var(--surface-solid); border: 1px solid var(--border);
+      text-align: left; transition: all 0.18s;
+    }
+    .day-pill .dp-num { font-family: var(--font-head); font-size: 0.78rem; font-weight: 800; color: var(--text-muted); }
+    .day-pill .dp-date { font-size: 0.88rem; font-weight: 700; margin: 2px 0; }
+    .day-pill .dp-cost { font-size: 0.72rem; font-weight: 700; color: var(--gold); }
+    .day-pill.active {
+      background: var(--gold-bg); border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .day-pill.active .dp-num { color: var(--gold); }
+
+    /* Day Banner SVG */
+    .day-banner {
+      position: relative; border-radius: var(--radius); overflow: hidden;
+      border: 1px solid var(--border); margin: 14px 0;
+      background: linear-gradient(135deg, rgba(15,23,42,0.95), rgba(30,41,59,0.88));
+      color: #F8FAFC;
+      min-height: 148px; display: flex; align-items: flex-end;
+    }
+    [data-theme="light"] .day-banner {
+      background: linear-gradient(135deg, #0F172A, #1E3A5F);
+    }
+    .day-banner svg.banner-art {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      opacity: 0.42; pointer-events: none;
+    }
+    .banner-content {
+      position: relative; z-index: 2; padding: 18px; width: 100%;
+      background: linear-gradient(0deg, rgba(9,14,28,0.88) 0%, rgba(9,14,28,0.18) 100%);
+    }
+    .banner-content h2 { font-size: 1.32rem; font-weight: 800; color: #FFFFFF; margin: 4px 0; }
+    .banner-content p { font-size: 0.85rem; color: #CBD5E1; }
+
+    /* Timeline Items */
+    .timeline { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+    .step-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 16px;
+      transition: border-color 0.2s, opacity 0.2s;
+    }
+    .step-card.done { opacity: 0.68; border-color: rgba(52,211,153,0.35); }
+    .step-top { display: flex; align-items: flex-start; gap: 12px; }
+    .check-box {
+      width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0; margin-top: 2px;
+      border: 2px solid var(--border-strong); background: var(--surface-solid);
+      display: grid; place-items: center; color: transparent; transition: all 0.15s;
+    }
+    .step-card.done .check-box {
+      background: var(--green); border-color: var(--green); color: #090E1C;
+    }
+    .step-body { flex: 1; min-width: 0; }
+    .step-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .step-title { font-family: var(--font-head); font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .step-card.done .step-title { text-decoration: line-through; }
+    .step-details { display: grid; grid-template-columns: 1fr; gap: 6px; font-size: 0.84rem; color: var(--text-soft); margin-bottom: 10px; }
+    .step-row { display: flex; align-items: flex-start; gap: 7px; }
+    .step-row .svg-icon { margin-top: 2px; color: var(--blue); }
+    .step-note {
+      background: var(--gold-bg); border-left: 3px solid var(--gold);
+      padding: 8px 10px; border-radius: 0 8px 8px 0;
+      font-size: 0.8rem; color: var(--text); margin-bottom: 10px;
+    }
+    .step-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .alt-panel {
+      display: none; margin-top: 10px; padding: 10px 12px;
+      border-radius: var(--radius-xs);
+      background: var(--blue-bg); border: 1px dashed rgba(56,189,248,0.4);
+      font-size: 0.82rem; color: var(--text);
+    }
+    .alt-panel.open { display: block; animation: fadeIn 0.2s ease; }
+
+    /* Alerts Box inside Day */
+    .day-alert {
+      background: var(--coral-bg); border: 1px solid rgba(251,113,133,0.35);
+      border-radius: var(--radius-sm); padding: 10px 14px;
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.83rem; color: var(--text); margin-bottom: 10px;
+    }
+    .day-alert .svg-icon { color: var(--coral); margin-top: 1px; }
+
+    /* Map SVG Container */
+    .map-box {
+      background: var(--surface-solid); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px; overflow: hidden;
+    }
+    .map-box svg { width: 100%; height: auto; display: block; }
+
+    /* Form Controls */
+    .input {
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      background: var(--surface-solid); border: 1px solid var(--border);
+      color: var(--text); font-size: 0.88rem; outline: none;
+    }
+    .input:focus { border-color: var(--blue); }
+    .range-input { width: 100%; accent-color: var(--gold); cursor: pointer; }
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; border-radius: var(--radius-sm);
+      background: var(--surface-solid); border: 1px solid var(--border);
+    }
+    .switch {
+      position: relative; width: 48px; height: 26px; flex-shrink: 0;
+      background: rgba(148,163,184,0.3); border-radius: 999px; transition: background 0.2s;
+    }
+    .switch::after {
+      content: ""; position: absolute; top: 3px; left: 3px;
+      width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; transition: transform 0.2s;
+    }
+    .switch.on { background: var(--green); }
+    .switch.on::after { transform: translateX(22px); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { font-family: var(--font-head); font-size: 0.74rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: calc(var(--nav-height) + 16px);
+      transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none;
+      background: #0F172A; color: #F8FAFC; border: 1px solid var(--gold);
+      padding: 10px 18px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+      z-index: 80; transition: all 0.25s ease; box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (min-width: 860px) { .toast { bottom: 24px; } }
+  </style>
+</head>
+<body>
+  <!-- ICONOS SVG REUTILIZABLES (stroke rounded, cero emojis) -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="ic-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+      <symbol id="ic-map" viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></symbol>
+      <symbol id="ic-landmark" viewBox="0 0 24 24"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></symbol>
+      <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+      <symbol id="ic-wallet" viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 7V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v2"/><circle cx="16.5" cy="14" r="1.5"/></symbol>
+      <symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
+      <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+      <symbol id="ic-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="ic-train" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/><path d="M8 18l-2 3"/><path d="M16 18l2 3"/></symbol>
+      <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></symbol>
+      <symbol id="ic-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+      <symbol id="ic-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+      <symbol id="ic-swap" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+      <symbol id="ic-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="ic-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+      <symbol id="ic-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol>
+      <symbol id="ic-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+      <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+      <symbol id="ic-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+      <symbol id="ic-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- CABECERA SUPERIOR -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg class="svg-icon"><use href="#ic-landmark"/></svg>
+        </div>
+        <div>
+          <div class="brand-title font-head">Madrid 2026–2027</div>
+          <div class="brand-sub">31 dic – 7 ene · Base Atocha</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="traveler-pill" title="Número de viajeros (1 a 4)">
+          <svg class="svg-icon sm" style="color:var(--blue)"><use href="#ic-users"/></svg>
+          <button class="traveler-btn" id="btnDecTravelers" aria-label="Menos viajeros">-</button>
+          <span id="travelerCount" style="min-width:14px;text-align:center">2</span>
+          <button class="traveler-btn" id="btnIncTravelers" aria-label="Más viajeros">+</button>
+        </div>
+        <button class="icon-btn" id="themeToggle" aria-label="Cambiar tema claro/oscuro" title="Alternar tema">
+          <svg class="svg-icon" id="themeIcon"><use href="#ic-sun"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navegación Desktop -->
+    <nav class="desktop-nav" aria-label="Navegación principal">
+      <button class="nav-tab active" data-tab="itinerario"><svg class="svg-icon sm"><use href="#ic-calendar"/></svg>Itinerario</button>
+      <button class="nav-tab" data-tab="mapa"><svg class="svg-icon sm"><use href="#ic-map"/></svg>Mapa y Transporte</button>
+      <button class="nav-tab" data-tab="museos"><svg class="svg-icon sm"><use href="#ic-landmark"/></svg>Museos y Horarios</button>
+      <button class="nav-tab" data-tab="alertas"><svg class="svg-icon sm"><use href="#ic-shield"/></svg>Alertas y Multas</button>
+      <button class="nav-tab" data-tab="presupuesto"><svg class="svg-icon sm"><use href="#ic-wallet"/></svg>Presupuesto</button>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="app-main">
+    <!-- TAB 1: ITINERARIO -->
+    <section id="tab-itinerario" class="tab-panel active">
+      <div class="progress-wrap card card-sm">
+        <div class="progress-head">
+          <span id="progressText">Progreso: 0 / 43 actividades</span>
+          <span id="countdownText" class="badge blue">Calculando...</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      </div>
+
+      <div class="grid-kpis" style="margin-bottom:14px">
+        <div class="kpi-card">
+          <div class="kpi-label"><svg class="svg-icon sm" style="color:var(--gold)"><use href="#ic-wallet"/></svg>Total grupo</div>
+          <div class="kpi-val" id="kpiTotalGroup" style="color:var(--gold)">€612.80</div>
+          <div class="kpi-sub" id="kpiTotalPerPerson">€306.40 / persona</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><svg class="svg-icon sm" style="color:var(--green)"><use href="#ic-ticket"/></svg>Ahorro museos</div>
+          <div class="kpi-val" style="color:var(--green)">€64.00/p</div>
+          <div class="kpi-sub" id="kpiSavingsGroup">€128.00 en grupo</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><svg class="svg-icon sm" style="color:var(--blue)"><use href="#ic-train"/></svg>Excursiones</div>
+          <div class="kpi-val" style="color:var(--blue)">2 días</div>
+          <div class="kpi-sub">Toledo (3 ene) · Segovia (5 ene)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><svg class="svg-icon sm" style="color:var(--coral)"><use href="#ic-alert"/></svg>Alertas clave</div>
+          <div class="kpi-val" style="color:var(--coral)">L6 / Sol</div>
+          <div class="kpi-sub">L6 cerrada hasta 4 ene</div>
+        </div>
+      </div>
+
+      <!-- Selector deslizable de 8 días -->
+      <div class="chips-row" id="daySelector" style="margin-bottom:6px"></div>
+
+      <!-- Banner SVG arquitectónico dinámico -->
+      <div id="dayBanner"></div>
+
+      <!-- Alertas específicas del día -->
+      <div id="dayAlerts"></div>
+
+      <!-- Timeline -->
+      <div class="timeline" id="dayTimeline"></div>
+    </section>
+
+    <!-- TAB 2: MAPA Y TRANSPORTE -->
+    <section id="tab-mapa" class="tab-panel">
+      <div class="grid-2" style="margin-bottom:14px">
+        <div class="card">
+          <h2 class="section-title"><svg class="svg-icon" style="color:var(--blue)"><use href="#ic-map"/></svg>Mapa esquemático de Madrid y salidas</h2>
+          <div class="map-box">
+            <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema de transporte de Madrid centrado en Atocha">
+              <!-- Fondo sutil -->
+              <rect x="0" y="0" width="640" height="360" rx="12" fill="rgba(148,163,184,0.06)"/>
+              <!-- Anillo L6 (cortada hasta 4 ene) -->
+              <ellipse cx="300" cy="185" rx="155" ry="105" fill="none" stroke="#94A3B8" stroke-width="5" stroke-dasharray="10 8"/>
+              <text x="152" y="135" fill="#FB7185" font-size="11" font-family="Montserrat, sans-serif" font-weight="700">L6 cortada hasta 4 ene</text>
+              <text x="152" y="150" fill="#94A3B8" font-size="10" font-family="Nunito, sans-serif">(Bus sustitutivo gratis)</text>
+
+              <!-- L1 Azul Claro -->
+              <path d="M 300 45 L 300 135 L 335 185 L 320 260" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+              <!-- L2 Roja/Coral (Cibeles - Sol - Ópera) -->
+              <path d="M 215 185 L 300 185 L 385 170" fill="none" stroke="#FB7185" stroke-width="5" stroke-linecap="round"/>
+              <!-- L3 Amarilla/Dorada (Moncloa - Sol - Legazpi) -->
+              <path d="M 195 120 L 295 185 L 285 280" fill="none" stroke="#F4B942" stroke-width="4.5" stroke-linecap="round"/>
+              <!-- L10 Azul oscura (Plaza de Castilla - Cibeles - Plaza España) -->
+              <path d="M 300 45 L 235 155 L 385 170" fill="none" stroke="#60A5FA" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+
+              <!-- Conexión EMT 203 Barajas -->
+              <path d="M 320 260 Q 470 250 560 95" fill="none" stroke="#34D399" stroke-width="4" stroke-dasharray="8 6"/>
+              <text x="458" y="195" fill="#34D399" font-size="11" font-family="Montserrat, sans-serif" font-weight="700">EMT 203 (€5)</text>
+
+              <!-- Salida Toledo -->
+              <path d="M 235 280 L 120 335" fill="none" stroke="#F4B942" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="120" cy="335" r="7" fill="#F4B942"/>
+              <text x="20" y="340" fill="#F4B942" font-size="11" font-family="Montserrat, sans-serif" font-weight="700">Toledo (ALSA)</text>
+
+              <!-- Salida Segovia -->
+              <path d="M 195 120 L 95 55" fill="none" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="95" cy="55" r="7" fill="#38BDF8"/>
+              <text x="16" y="45" fill="#38BDF8" font-size="11" font-family="Montserrat, sans-serif" font-weight="700">Segovia (Avanza)</text>
+
+              <!-- Nodos principales -->
+              <!-- Atocha HUB -->
+              <circle cx="320" cy="260" r="11" fill="#F4B942" stroke="#090E1C" stroke-width="3"/>
+              <text x="336" y="264" fill="currentColor" font-size="12" font-family="Montserrat, sans-serif" font-weight="800">ATOCHA (Base)</text>
+
+              <!-- Sol (Cierre 31 dic) -->
+              <circle cx="300" cy="185" r="9" fill="#FB7185" stroke="#090E1C" stroke-width="2.5"/>
+              <text x="262" y="170" fill="#FB7185" font-size="11" font-family="Montserrat, sans-serif" font-weight="700">Sol (31 dic)</text>
+
+              <!-- Cibeles / Prado -->
+              <circle cx="385" cy="170" r="8" fill="#34D399" stroke="#090E1C" stroke-width="2"/>
+              <text x="398" y="174" fill="currentColor" font-size="11" font-family="Nunito, sans-serif" font-weight="700">Cibeles / Retiro</text>
+
+              <!-- Plaza de Castilla -->
+              <circle cx="300" cy="45" r="8" fill="#60A5FA" stroke="#090E1C" stroke-width="2"/>
+              <text x="314" y="49" fill="currentColor" font-size="11" font-family="Nunito, sans-serif" font-weight="700">Plaza Castilla (Dante)</text>
+
+              <!-- Plaza Elíptica -->
+              <circle cx="235" cy="280" r="7" fill="#F4B942" stroke="#090E1C" stroke-width="2"/>
+              <text x="148" y="284" fill="currentColor" font-size="10.5" font-family="Nunito, sans-serif" font-weight="700">Pl. Elíptica</text>
+
+              <!-- Moncloa -->
+              <circle cx="195" cy="120" r="7" fill="#38BDF8" stroke="#090E1C" stroke-width="2"/>
+              <text x="136" y="114" fill="currentColor" font-size="10.5" font-family="Nunito, sans-serif" font-weight="700">Moncloa</text>
+
+              <!-- Barajas -->
+              <circle cx="560" cy="95" r="9" fill="#34D399" stroke="#090E1C" stroke-width="2.5"/>
+              <text x="515" y="78" fill="#34D399" font-size="11" font-family="Montserrat, sans-serif" font-weight="700">Barajas (T4/T1-3)</text>
+            </svg>
+          </div>
+          <p style="font-size:0.78rem;color:var(--text-muted);margin-top:8px">
+            Esquema orientativo. Base en Atocha permite caminar al Triángulo del Arte (Prado, Reina Sofía, Thyssen) y tomar cercanías o metro L1 sin transbordos complejos.
+          </p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <!-- Selector Bus vs Tren -->
+          <div class="card">
+            <h2 class="section-title"><svg class="svg-icon" style="color:var(--gold)"><use href="#ic-train"/></svg>Selector Bus vs Tren (recalcula presupuesto)</h2>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div class="toggle-row">
+                <div>
+                  <div style="font-weight:700;font-size:0.9rem">Toledo (Dom 3 ene · i/v)</div>
+                  <div style="font-size:0.76rem;color:var(--text-muted)">ALSA €13.10 vs Avant €22.00</div>
+                </div>
+                <div style="display:flex;gap:6px">
+                  <button class="chip" id="toledoBusBtn" onclick="setMode('toledo','bus')">Bus</button>
+                  <button class="chip" id="toledoTrainBtn" onclick="setMode('toledo','train')">Tren</button>
+                </div>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <div style="font-weight:700;font-size:0.9rem">Segovia (Mar 5 ene · i/v)</div>
+                  <div style="font-size:0.76rem;color:var(--text-muted)">Avanza €15.00 vs AVE/Avlo €17.20</div>
+                </div>
+                <div style="display:flex;gap:6px">
+                  <button class="chip" id="segoviaBusBtn" onclick="setMode('segovia','bus')">Bus</button>
+                  <button class="chip" id="segoviaTrainBtn" onclick="setMode('segovia','train')">Tren</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calculadora Metrobús vs Abono -->
+          <div class="card">
+            <h2 class="section-title"><svg class="svg-icon" style="color:var(--green)"><use href="#ic-ticket"/></svg>¿Metrobús 10 o Abono Turístico 7 días?</h2>
+            <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:10px">
+              Desliza cuántos viajes en metro/bus harás por persona en la semana:
+            </p>
+            <input type="range" min="4" max="65" value="14" id="tripsRange" class="range-input">
+            <div style="display:flex;justify-content:space-between;font-size:0.85rem;font-weight:700;margin:8px 0">
+              <span id="tripsLabel">14 viajes / persona</span>
+              <span id="metroRecBadge" class="badge green">Conviene Metrobús 10</span>
+            </div>
+            <div id="metroCompareText" style="font-size:0.82rem;color:var(--text-soft)"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla de tarifas oficiales -->
+      <div class="card">
+        <h2 class="section-title"><svg class="svg-icon" style="color:var(--blue)"><use href="#ic-wallet"/></svg>Tarifas oficiales de referencia</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Título / Trayecto</th><th>Tarifa</th><th>Validez / Notas clave</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Tarjeta Multi física</td><td><strong>€2.50</strong></td><td>Recargable, válida para compartir entre viajeros</td></tr>
+              <tr><td>Metrobús 10 viajes (Zona A)</td><td><strong>€7.30</strong></td><td>€0.73 por viaje, multipersonal</td></tr>
+              <tr><td>Abono Turístico Zona A (7 días)</td><td><strong>€43.20</strong></td><td>Personal, ilimitado Zona A (no incluye EMT 203)</td></tr>
+              <tr><td>Bus Exprés Aeropuerto EMT 203</td><td><strong>€5.00</strong></td><td>Se paga aparte (efectivo/tarjeta contactless)</td></tr>
+              <tr><td>ALSA Plaza Elíptica → Toledo</td><td><strong>€6.55</strong></td><td>50–75 min · €13.10 ida y vuelta</td></tr>
+              <tr><td>Avant Atocha → Toledo</td><td><strong>€11.00</strong></td><td>33 min · €22.00 ida y vuelta</td></tr>
+              <tr><td>Avanza Moncloa → Segovia</td><td><strong>€7.50</strong></td><td>1h20 min · €15.00 ida y vuelta</td></tr>
+              <tr><td>AVE / Avlo / OUIGO Chamartín → Segovia</td><td><strong>€8.60</strong></td><td>25–36 min · €17.20 ida y vuelta</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MUSEOS Y HORARIOS -->
+    <section id="tab-museos" class="tab-panel">
+      <div class="card card-sm" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <div>
+          <div style="font-size:0.78rem;color:var(--text-muted);font-weight:700">AHORRO ACUMULADO EN FRANJAS GRATUITAS</div>
+          <div class="font-head" style="font-size:1.35rem;font-weight:800;color:var(--green)" id="museumSavingsTotal">€64.00 / persona (€128.00 grupo)</div>
+        </div>
+        <span class="badge green"><svg class="svg-icon sm"><use href="#ic-check"/></svg>Prado · Reina · Thyssen · Palacio · Toledo</span>
+      </div>
+
+      <div class="chips-row" id="museumFilters" style="margin-bottom:14px">
+        <button class="chip active" data-filter="all">Todos</button>
+        <button class="chip" data-filter="free">Gratis</button>
+        <button class="chip" data-filter="passport">Reserva / Pasaporte</button>
+        <button class="chip" data-filter="open6">Abiertos 6 ene</button>
+        <button class="chip" data-filter="temp5">Temporales hasta 5 ene</button>
+      </div>
+
+      <div class="grid-2" id="museumGrid"></div>
+    </section>
+
+    <!-- TAB 4: ALERTAS Y MULTAS -->
+    <section id="tab-alertas" class="tab-panel">
+      <div class="card card-sm" style="margin-bottom:12px">
+        <div style="position:relative">
+          <svg class="svg-icon sm" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted)"><use href="#ic-search"/></svg>
+          <input type="text" id="alertSearch" class="input" style="padding-left:36px" placeholder="Buscar alerta: L6, Sol, multas, DCC, pasaporte, terrazas...">
+        </div>
+      </div>
+      <div class="chips-row" id="alertFilters" style="margin-bottom:14px">
+        <button class="chip active" data-cat="all">Todas</button>
+        <button class="chip" data-cat="cierres">Cierres festivos</button>
+        <button class="chip" data-cat="transporte">Transporte</button>
+        <button class="chip" data-cat="multas">Multas y normas</button>
+        <button class="chip" data-cat="precios">Evitar precios altos</button>
+        <button class="chip" data-cat="seguridad">Seguridad y documentos</button>
+      </div>
+      <div class="grid-2" id="alertGrid"></div>
+    </section>
+
+    <!-- TAB 5: PRESUPUESTO Y GASTOS -->
+    <section id="tab-presupuesto" class="tab-panel">
+      <div class="toggle-row" style="margin-bottom:14px">
+        <div>
+          <div style="font-weight:700;font-size:0.9rem">Compartir 1 Tarjeta Multi física</div>
+          <div style="font-size:0.76rem;color:var(--text-muted)">Ahorras €2.50 por cada viajero adicional</div>
+        </div>
+        <button class="switch" id="shareMultiSwitch" role="switch" aria-checked="false"></button>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:14px">
+        <div class="card">
+          <h2 class="section-title"><svg class="svg-icon" style="color:var(--gold)"><use href="#ic-wallet"/></svg>Distribución por categoría</h2>
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center">
+            <svg id="donutSvg" width="160" height="160" viewBox="0 0 160 160"></svg>
+            <div id="donutLegend" style="display:flex;flex-direction:column;gap:6px;font-size:0.82rem;min-width:150px"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="section-title"><svg class="svg-icon" style="color:var(--blue)"><use href="#ic-calendar"/></svg>Gasto estimado por día (€/grupo)</h2>
+          <div id="dayBars" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+          <h2 class="section-title" style="margin:0"><svg class="svg-icon" style="color:var(--green)"><use href="#ic-plus"/></svg>Registro de gastos reales</h2>
+          <button class="btn btn-outline" id="btnExportCsv"><svg class="svg-icon sm"><use href="#ic-download"/></svg>Exportar CSV</button>
+        </div>
+
+        <form id="expenseForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:14px">
+          <input type="text" id="expDesc" class="input" placeholder="Concepto (ej. Café)" required>
+          <input type="number" step="0.01" min="0" id="expAmount" class="input" placeholder="Monto total €" required>
+          <select id="expCat" class="input">
+            <option value="Comida">Comida</option>
+            <option value="Transporte">Transporte</option>
+            <option value="Entradas">Entradas</option>
+            <option value="Compras">Compras</option>
+            <option value="Otros">Otros</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Añadir gasto</button>
+        </form>
+
+        <div class="grid-kpis" style="margin-bottom:12px;grid-template-columns:repeat(3,1fr)">
+          <div class="kpi-card">
+            <div class="kpi-label">Presupuesto plan</div>
+            <div class="kpi-val" id="budPlan" style="font-size:1.05rem;color:var(--gold)">€612.80</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Gastado real</div>
+            <div class="kpi-val" id="budSpent" style="font-size:1.05rem;color:var(--blue)">€0.00</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Saldo restante</div>
+            <div class="kpi-val" id="budRem" style="font-size:1.05rem;color:var(--green)">€612.80</div>
+          </div>
+        </div>
+
+        <div id="expenseList" style="display:flex;flex-direction:column;gap:8px"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Navegación Inferior Móvil -->
+  <nav class="mobile-nav" aria-label="Navegación móvil">
+    <button class="active" data-tab="itinerario"><svg class="svg-icon sm"><use href="#ic-calendar"/></svg>Itinerario</button>
+    <button data-tab="mapa"><svg class="svg-icon sm"><use href="#ic-map"/></svg>Mapa</button>
+    <button data-tab="museos"><svg class="svg-icon sm"><use href="#ic-landmark"/></svg>Museos</button>
+    <button data-tab="alertas"><svg class="svg-icon sm"><use href="#ic-shield"/></svg>Alertas</button>
+    <button data-tab="presupuesto"><svg class="svg-icon sm"><use href="#ic-wallet"/></svg>Gastos</button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =====================================================================
+       DATOS EXACTOS DEL ITINERARIO (43 ACTIVIDADES · €306.40/p base)
+       ===================================================================== */
+    const BANNERS = {
+      d1: `<svg class="banner-art" viewBox="0 0 600 180"><circle cx="480" cy="70" r="36" stroke="#F4B942" stroke-width="3" fill="none"/><path d="M480 42V70L498 82" stroke="#F4B942" stroke-width="3" fill="none"/><path d="M420 180V110H540V180" stroke="#94A3B8" stroke-width="2" fill="none"/><circle cx="140" cy="50" r="2" fill="#F4B942"/><circle cx="170" cy="35" r="2.5" fill="#38BDF8"/><circle cx="120" cy="75" r="2" fill="#34D399"/><circle cx="190" cy="68" r="2" fill="#FB7185"/><path d="M140 50L160 30M140 50L115 45M140 50L155 72" stroke="#F4B942" stroke-width="1.5"/></svg>`,
+      d2: `<svg class="banner-art" viewBox="0 0 600 180"><rect x="340" y="95" width="210" height="85" stroke="#F4B942" stroke-width="2" fill="none"/><path d="M340 95L445 55L550 95" stroke="#F4B942" stroke-width="2" fill="none"/><path d="M370 180V115M400 180V115M430 180V115M460 180V115M490 180V115M520 180V115" stroke="#94A3B8" stroke-width="2"/></svg>`,
+      d3: `<svg class="banner-art" viewBox="0 0 600 180"><path d="M360 180V105L400 80H500L540 105V180" stroke="#38BDF8" stroke-width="2" fill="none"/><rect x="435" y="45" width="30" height="35" stroke="#38BDF8" stroke-width="2" fill="none"/><circle cx="110" cy="55" r="18" stroke="#F4B942" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/><circle cx="165" cy="95" r="12" stroke="#34D399" stroke-width="1.5" fill="none"/></svg>`,
+      d4: `<svg class="banner-art" viewBox="0 0 600 180"><path d="M350 180V90H380V70H510V90H540V180" stroke="#F4B942" stroke-width="2" fill="none"/><path d="M350 90L365 55L380 90M510 90L525 55L540 90" stroke="#F4B942" stroke-width="2" fill="none"/><path d="M40 155Q180 120 320 155T600 150" stroke="#38BDF8" stroke-width="3" fill="none"/></svg>`,
+      d5: `<svg class="banner-art" viewBox="0 0 600 180"><path d="M310 180V95H560V180" stroke="#34D399" stroke-width="2" fill="none"/><polygon points="435,45 535,95 335,95" stroke="#34D399" stroke-width="2" fill="none"/><path d="M365 180V110M400 180V110M435 180V110M470 180V110M505 180V110" stroke="#94A3B8" stroke-width="2"/></svg>`,
+      d6: `<svg class="banner-art" viewBox="0 0 600 180"><path d="M220 70H580M220 110H580" stroke="#38BDF8" stroke-width="2.5"/><path d="M240 180V110A20 20 0 0 1 280 110V180M300 180V110A20 20 0 0 1 340 110V180M360 180V110A20 20 0 0 1 400 110V180M420 180V110A20 20 0 0 1 460 110V180M480 180V110A20 20 0 0 1 520 110V180" stroke="#F4B942" stroke-width="2" fill="none"/></svg>`,
+      d7: `<svg class="banner-art" viewBox="0 0 600 180"><path d="M330 180V125A100 75 0 0 1 530 125V180" stroke="#34D399" stroke-width="2" fill="none"/><path d="M370 180V105M430 180V60M490 180V105M340 135H520" stroke="#38BDF8" stroke-width="1.5" opacity="0.8"/></svg>`,
+      d8: `<svg class="banner-art" viewBox="0 0 600 180"><path d="M120 130L290 95L460 60" stroke="#38BDF8" stroke-width="2" stroke-dasharray="6 6" fill="none"/><path d="M460 60L510 42L492 78L478 65L460 60Z" stroke="#F4B942" stroke-width="2" fill="rgba(244,185,66,0.3)"/></svg>`
+    };
+
+    const ITINERARY = [
+      {
+        id: 'd1', label: 'Día 1', shortDate: 'Jue 31 Dic', title: 'Llegada, Sol y Nochevieja',
+        subtitle: 'Aterrizaje, Tarjeta Multi y ambiente de fin de año',
+        alerts: ['Metro y Cercanías Sol cierran por aforo en Nochevieja. El último bus EMT 203 diurno sale a las 21:30 (T4) / 21:45 (Atocha).'],
+        items: [
+          { id:'1-1', time:'15:00', title:'Llegada Barajas → Atocha (EMT 203)', place:'Aeropuerto Barajas → Estación Atocha', transport:'Bus Exprés EMT 203 (no entra en abono)', cost:5.00, cat:'Transporte', note:'Último diurno 21:30 T4 / 21:45 Atocha. Después opera servicio nocturno.', alt:'Cercanías C1/C10 desde T4 (si tienes vuelo en T4) o taxi tarifa fija €33 a centro.' },
+          { id:'1-2', time:'16:30', title:'Tarjeta Multi (€2.50) + Metrobús 10 (€7.30)', place:'Máquinas Metro Atocha', transport:'En la estación de Metro', cost:9.80, cat:'Transporte', note:'Si sois más de 1 viajero, podéis compartir una sola Tarjeta Multi física (activa el ahorro en Presupuesto).', alt:'Comprar billete sencillo solo si harás menos de 4 viajes en toda la semana.' },
+          { id:'1-3', time:'18:00', title:'Mercadillo Plaza Mayor y Cortylandia', place:'Plaza Mayor / Calle Maestro Victoria', transport:'A pie o Metro L1/L2', cost:0.00, cat:'Entradas', note:'Último día del mercadillo (abierto hasta 21:00 h). Sol cerrado por aforo.', alt:'Recorrer la iluminación de Gran Vía y Plaza de Callao si hay mucha congestión.' },
+          { id:'1-4', time:'20:30', title:'Cena de Nochevieja económica / supermercado', place:'Zona Atocha / Lavapiés', transport:'A pie', cost:28.00, cat:'Comida', note:'Evita menús de fin de año en Sol/Plaza Mayor (€90–150/p). Compra embutidos, tortilla y bebida antes de las 19:00 h.', alt:'Reservar mesa con antelación en taberna fuera del anillo turístico.' },
+          { id:'1-5', time:'23:15', title:'Campanadas en Sol o plaza cercana (uvas)', place:'Puerta del Sol / Plaza Callao', transport:'A pie (estación Sol cerrada)', cost:3.00, cat:'Comida', note:'Lleva las 12 uvas compradas de antes. Prohibido vidrio en el acceso a Sol.', alt:'Seguir las campanadas desde Cibeles o la terraza/alojamiento con TV.' }
+        ]
+      },
+      {
+        id: 'd2', label: 'Día 2', shortDate: 'Vie 1 Ene', title: 'Año Nuevo histórico',
+        subtitle: 'Chocolate con churros y paseo monumental sin museos',
+        alerts: ['El 1 de enero casi todos los museos estatales y el comercio están cerrados. Ideal para arquitectura exterior y parques.'],
+        items: [
+          { id:'2-1', time:'10:30', title:'Chocolate con churros (San Ginés / Atocha)', place:'Chocolatería San Ginés / entorno Atocha', transport:'A pie / Metro L1', cost:7.00, cat:'Comida', note:'Referencia pack dúo ~€14 (€7/p). Si San Ginés tiene mucha cola, busca churrería local.', alt:'Cafetería tradicional en Lavapiés o Antón Martín.' },
+          { id:'2-2', time:'12:00', title:'Recorrido histórico Sol / Plaza Mayor / Ópera', place:'Centro histórico de Madrid', transport:'A pie', cost:0.00, cat:'Entradas', note:'Aprovecha la ciudad más despejada por la mañana; museos cerrados.', alt:'Subir por Calle Arenal hacia Plaza de Isabel II.' },
+          { id:'2-3', time:'14:00', title:'Almuerzo en La Latina / Tirso de Molina', place:'Cava Baja / Plaza de Tirso de Molina', transport:'A pie', cost:15.00, cat:'Comida', note:'Revisa si hay suplemento de terraza antes de sentarte.', alt:'Tapas económicas en el entorno de Lavapiés.' },
+          { id:'2-4', time:'16:00', title:'Palacio Real (ext.), Plaza de Oriente y Retiro', place:'Plaza de Oriente → Parque del Retiro', transport:'A pie / Metro L2', cost:0.00, cat:'Entradas', note:'Puesta de sol ideal en Jardines de Sabatini o Estanque del Retiro.', alt:'Templo de Debod al atardecer o expo Harry Potter en Cibeles (17–21h sin talleres).' },
+          { id:'2-5', time:'20:30', title:'Cena ligera en Atocha / Lavapiés', place:'Zona Atocha', transport:'A pie', cost:12.00, cat:'Comida', note:'Descanso temprano para el día siguiente.', alt:'Bares de raciones en calle Zurita o calle Argumosa.' }
+        ]
+      },
+      {
+        id: 'd3', label: 'Día 3', shortDate: 'Sáb 2 Ene', title: 'Exposiciones gratis y Gran Vía',
+        subtitle: 'Dante en Fundación Canal, Harry Potter en Cibeles y Navideña',
+        alerts: ['Dante y Harry Potter terminan el 5 de enero. Para Harry Potter lleva reserva previa gratuita de Fever.'],
+        items: [
+          { id:'3-1', time:'11:00', title:"Expo 'El infierno de Dante. Doré y Rauschenberg'", place:'Fundación Canal · Mateo Inurria 2', transport:'Metro L1/L10 Plaza de Castilla', cost:0.00, cat:'Entradas', note:'Sábado 11–20h, sin reserva previa. Termina el 5 de enero.', alt:'Visita a las Cuatro Torres Business Area muy cerca.' },
+          { id:'3-2', time:'13:30', title:'Almuerzo y Mercado en Nuevos Ministerios', place:'Nuevos Ministerios / Castellana', transport:'Metro L10', cost:14.00, cat:'Comida', note:'Puestos de mercado y mercadillo navideño en la explanada.', alt:'Comer en la zona de Ponzano o Chamberí.' },
+          { id:'3-3', time:'16:30', title:"Expo 'Harry Potter y la Piedra Filosofal'", place:'Palacio de Cibeles', transport:'Metro L2 Banco de España', cost:0.00, cat:'Entradas', note:'Gratis con reserva previa en Fever. Sábado 11–21h, termina el 5 de enero.', alt:'Mirador de CentroCentro si no hay reserva de la expo.' },
+          { id:'3-4', time:'19:00', title:"Feria 'La Navideña' Plaza de España + Gran Vía", place:'Plaza de España', transport:'A pie / Metro L3', cost:0.00, cat:'Entradas', note:'Puestos de artesanía y pista de hielo (abierta hasta el 7 ene).', alt:'Paseo por Parque del Oeste / Templo de Debod.' },
+          { id:'3-5', time:'21:00', title:'Cena casual en Malasaña / Gran Vía', place:'Malasaña / Chueca', transport:'A pie / Metro L1/L2', cost:13.00, cat:'Comida', note:'Mejor alejarse una o dos calles de la avenida principal para mejores precios.', alt:'Food hall en Plaza de Callao o Mercado de San Antón.' }
+        ]
+      },
+      {
+        id: 'd4', label: 'Día 4', shortDate: 'Dom 3 Ene', title: 'Excursión a Toledo',
+        subtitle: 'Ciudad Imperial, museos gratis de domingo y Mirador del Valle',
+        alerts: ['L6 cortada hasta el 4 de enero: usa el bus sustitutivo gratuito (cada 4–5 min) para llegar a Plaza Elíptica.'],
+        items: [
+          { id:'4-1', time:'08:30', title:'Bus ALSA ida Plaza Elíptica → Toledo', place:'Intercambiador Plaza Elíptica', transport:'L6 bus gratis → ALSA (50–75 min)', cost:6.55, modeKey:'toledoIda', cat:'Transporte', note:'En modo Tren Avant desde Atocha tarda 33 min (€11.00). Cambiable en Mapa.', alt:'Tren Avant desde Atocha (33 min, €11.00/trayecto).' },
+          { id:'4-2', time:'10:00', title:'Casco histórico / Zocodover / Alcázar ext.', place:'Plaza de Zocodover · Toledo', transport:'Escaleras mecánicas gratis desde Safont', cost:0.00, cat:'Entradas', note:'Sube por las escaleras mecánicas gratuitas para evitar la cuesta.', alt:'Tour gratuito a pie (free tour) desde Zocodover.' },
+          { id:'4-3', time:'11:30', title:'Museo Sefardí y/o Museo del Greco', place:'Judería de Toledo', transport:'A pie', cost:0.00, cat:'Entradas', note:'Gratis el domingo de 10:00 a 15:00 h. Ahorro de €6.00/p.', alt:'Monasterio de San Juan de los Reyes.' },
+          { id:'4-4', time:'13:15', title:'Almuerzo en Toledo', place:'Una calle fuera de Zocodover', transport:'A pie', cost:14.00, cat:'Comida', note:'Evita menús turísticos en primera línea de plaza. Revisa el precio del agua y pan.', alt:'Menú del día en la zona de Santo Tomé.' },
+          { id:'4-5', time:'15:00', title:'Catedral Primada de Toledo', place:'Plaza del Ayuntamiento, Toledo', transport:'A pie', cost:12.00, cat:'Entradas', note:'Horario domingo 14:00–18:30 h (entrada reducida €8.00 si aplica).', alt:'Iglesia de Santo Tomé (El Entierro del Conde de Orgaz).' },
+          { id:'4-6', time:'17:15', title:'Mirador del Valle + Bus ALSA vuelta', place:'Mirador del Valle → Plaza Elíptica', transport:'Bus urbano/taxi al mirador + ALSA', cost:6.55, modeKey:'toledoVuelta', cat:'Transporte', note:'Atardecer panorámico sobre el río Tajo y el Alcázar.', alt:'Tren Avant de vuelta a Atocha (33 min, €11.00).' },
+          { id:'4-7', time:'20:30', title:'Cena en Atocha', place:'Entorno Estación de Atocha', transport:'A pie', cost:11.00, cat:'Comida', note:'Cena rápida y descanso antes del maratón de museos del lunes.', alt:'Bar de tapas en Paseo de Santa María de la Cabeza.' }
+        ]
+      },
+      {
+        id: 'd5', label: 'Día 5', shortDate: 'Lun 4 Ene', title: 'Maratón €0 y Compras',
+        subtitle: 'Souvenirs antes del cierre de Reyes + 4 grandes entradas gratis',
+        alerts: ['Compra souvenirs HOY: el 6 de enero cierra casi todo el comercio. Lleva pasaporte físico para entrar gratis al Palacio Real.'],
+        items: [
+          { id:'5-1', time:'10:00', title:'Compra de souvenirs Sol / Plaza Mayor', place:'Calle Mayor / Arenal / Sol', transport:'Metro L1', cost:30.00, cat:'Compras', note:'El día 6 de enero (Reyes) cierra casi todo. Resuelve recuerdos hoy.', alt:'Tiendas de artesanía en Barrio de las Letras.' },
+          { id:'5-2', time:'12:00', title:'Museo Thyssen-Bornemisza', place:'Paseo del Prado, 8', transport:'A pie desde Sol', cost:0.00, cat:'Entradas', note:'Gratis los lunes de 12:00 a 16:00 h. Ahorro €13.00/p.', alt:'CaixaForum Madrid (ext. jardín vertical) si hay fila larga.' },
+          { id:'5-3', time:'14:15', title:'Almuerzo en Ópera / Barrio de las Letras', place:'Calle Huertas / Plaza de Santa Ana', transport:'A pie / Metro L2', cost:13.00, cat:'Comida', note:'Aprovecha menús de mediodía de lunes.', alt:'Mercado de Antón Martín para opciones rápidas.' },
+          { id:'5-4', time:'16:00', title:'Palacio Real interior', place:'Calle de Bailén, s/n', transport:'Metro L2 Ópera', cost:0.00, cat:'Entradas', note:'Gratis lun–jue 16:00–18:00 h para ciudadanos UE/iberoamericanos. Llevar PASAPORTE FÍSICO en taquilla (ahorro €18/p).', alt:'Catedral de la Almudena si no llevas pasaporte físico.' },
+          { id:'5-5', time:'18:00', title:'Museo del Prado', place:'Calle de Ruiz de Alarcón, 23', transport:'Metro L1 / Cercanías / Bus', cost:0.00, cat:'Entradas', note:'Gratis lun–sáb 18:00–20:00 h. Último acceso 19:30 h (ahorro €15/p).', alt:'Si hay mucha cola, ir el miércoles 6 de enero (abre 10–14h).' },
+          { id:'5-6', time:'19:30', title:'Museo Reina Sofía', place:'Calle de Santa Isabel, 52 (Atocha)', transport:'A pie (8 min desde Prado)', cost:0.00, cat:'Entradas', note:'Gratis lun/mié–sáb 19:00–21:00 h. Último acceso 20:30 h. Reservar ticket gratis online (ahorro €12/p).', alt:'Ver solo la sala del Guernica si vas justo de tiempo.' },
+          { id:'5-7', time:'21:15', title:'Cena en Atocha', place:'Entorno Atocha / Retiro', transport:'A pie', cost:12.00, cat:'Comida', note:'Cierra el día más rentable de todo el viaje (€58/p ahorrados hoy).', alt:'Restaurante informal en calle Atocha.' }
+        ]
+      },
+      {
+        id: 'd6', label: 'Día 6', shortDate: 'Mar 5 Ene', title: 'Segovia y Cabalgata de Reyes',
+        subtitle: 'Acueducto romano por la mañana y desfile mágico a las 18:00 h',
+        alerts: ['La L6 ya está abierta. Sal de Segovia máx. 14:00–15:00 h para llegar a la Cabalgata de Reyes (18:00 h) en Castellana/Cibeles.'],
+        items: [
+          { id:'6-1', time:'08:00', title:'Bus Avanza ida Moncloa → Segovia', place:'Intercambiador de Moncloa', transport:'L6 abierta → Avanza (1h20)', cost:7.50, modeKey:'segoviaIda', cat:'Transporte', note:'Alt: AVE/Avlo/OUIGO desde Chamartín (25–36 min, desde €8.60). Cambiable en Mapa.', alt:'Tren de alta velocidad desde Chamartín (25–36 min, desde €8.60).' },
+          { id:'6-2', time:'09:30', title:'Acueducto / Calle Real / Plaza Mayor', place:'Plaza del Azoguejo, Segovia', transport:'A pie', cost:0.00, cat:'Entradas', note:'Sube por los miradores laterales del Acueducto para las mejores fotos.', alt:'Paseo hacia el exterior del Alcázar de Segovia.' },
+          { id:'6-3', time:'11:00', title:'Catedral de Segovia + Palacio Episcopal', place:'Plaza Mayor, Segovia', transport:'A pie', cost:4.00, cat:'Entradas', note:'Tarifa reducida €3.00. Martes abierto de 09:30 a 18:30 h.', alt:'Mirador de la Pradera de San Marcos para foto del Alcázar.' },
+          { id:'6-4', time:'12:45', title:'Almuerzo rápido en Segovia', place:'Entorno Calle Real / Plaza Mayor', transport:'A pie', cost:13.00, cat:'Comida', note:'El cochinillo turístico cuesta €25–35/p; para ahorrar pide ración o bocadillo.', alt:'Tapas y pinchos locales en la calle José Zorrilla.' },
+          { id:'6-5', time:'14:30', title:'Bus Avanza regreso Segovia → Moncloa', place:'Estación de autobuses Segovia', transport:'Avanza (1h20)', cost:7.50, modeKey:'segoviaVuelta', cat:'Transporte', note:'Salir máximo ~14–15h para llegar con margen a Madrid.', alt:'AVE/Avlo/OUIGO regreso a Chamartín.' },
+          { id:'6-6', time:'18:00', title:'Cabalgata de Reyes Magos Madrid 2027', place:'San Juan de la Cruz → Castellana → Cibeles', transport:'Metro L10 / L2 / L1 (hay cortes de calle)', cost:0.00, cat:'Entradas', note:'Evita el autobús en superficie por cortes de tráfico. Llega con antelación a Castellana.', alt:'Ver la salida en Nuevos Ministerios si Cibeles está colapsado.' },
+          { id:'6-7', time:'21:00', title:'Cena y Roscón de Reyes', place:'Centro / Atocha', transport:'Metro L1 / a pie', cost:14.00, cat:'Comida', note:'Tradicional noche de Roscón antes del festivo del 6 de enero.', alt:'Comprar porción en pastelería de barrio.' }
+        ]
+      },
+      {
+        id: 'd7', label: 'Día 7', shortDate: 'Mié 6 Ene', title: 'Día de Reyes y despedida',
+        subtitle: 'Mañana tranquila en el Retiro, Madrid Río y cena especial',
+        alerts: ['El 6 de enero (Reyes) cierran comercios y casi todos los museos. Excepción: el Museo del Prado abre de 10:00 a 14:00 h.'],
+        items: [
+          { id:'7-1', time:'09:30', title:'Desayuno Roscón y café', place:'Cafetería zona Atocha / Retiro', transport:'A pie', cost:6.50, cat:'Comida', note:'Día festivo de Reyes. Casi todo el comercio permanece cerrado.', alt:'Visitar el Museo del Prado (10–14h) si quedó pendiente.' },
+          { id:'7-2', time:'11:00', title:'Parque del Retiro y Palacio de Cristal', place:'Parque del Buen Retiro', transport:'A pie desde Atocha', cost:0.00, cat:'Entradas', note:'Paseo por el Estanque Grande, Monumento a Alfonso XII y Rosaleda.', alt:'Real Jardín Botánico (comprobar apertura festiva).' },
+          { id:'7-3', time:'14:00', title:'Almuerzo en Barrio Ibiza / Salamanca / Centro', place:'Calle Ibiza / Retiro', transport:'A pie', cost:15.00, cat:'Comida', note:'Zona con gran ambiente de tapas el día de Reyes.', alt:'Taberna clásica en Barrio de las Letras.' },
+          { id:'7-4', time:'17:00', title:'Madrid Río o La Navideña Plaza España', place:'Madrid Río / Plaza de España', transport:'Metro L3 / L5 / a pie', cost:0.00, cat:'Entradas', note:'Última oportunidad para disfrutar de las luces y puestos de Plaza de España.', alt:'Atardecer desde el Mirador de las Vistillas.' },
+          { id:'7-5', time:'20:30', title:'Cena despedida Barrio de las Letras / Atocha', place:'Barrio de las Letras', transport:'A pie', cost:16.00, cat:'Comida', note:'Brindis final del viaje. Prepara equipaje para el vuelo de mañana.', alt:'Cena ligera en el hotel/apartamento si el vuelo sale muy temprano.' }
+        ]
+      },
+      {
+        id: 'd8', label: 'Día 8', shortDate: 'Jue 7 Ene', title: 'Desayuno y regreso',
+        subtitle: 'Check-out sin prisas y Bus Exprés al aeropuerto',
+        alerts: ['Calcula 40 minutos de trayecto + 15–20 min de frecuencia para el EMT 203.'],
+        items: [
+          { id:'8-1', time:'08:00', title:'Desayuno y check-out', place:'Alojamiento zona Atocha', transport:'A pie', cost:6.00, cat:'Comida', note:'Revisa documentos, pasaportes y billetes de vuelta.', alt:'Desayuno rápido en la estación de Atocha.' },
+          { id:'8-2', time:'09:30', title:'Bus Exprés Aeropuerto EMT 203 Atocha → Barajas', place:'Exterior Estación de Atocha', transport:'EMT 203 (~40 min, cada 15–20 min)', cost:5.00, cat:'Transporte', note:'Pago con tarjeta contactless o efectivo directamente al conductor.', alt:'Cercanías C1/C10 desde Atocha a la T4.' }
+        ]
+      }
+    ];
+
+    const MUSEUMS = [
+      { name:'Museo del Prado', saving:15, tags:['free','open6'], h31:'10:00–14:00', h1:'Cerrado', h4:'18:00–20:00 (Gratis)', h6:'10:00–14:00', note:'Último acceso 19:30 h en franja gratuita. Ahorro €15/p.' },
+      { name:'Museo Reina Sofía', saving:12, tags:['free','passport'], h31:'10:00–14:30', h1:'Cerrado', h4:'19:00–21:00 (Gratis)', h6:'Cerrado', note:'Reservar ticket gratuito online. Último acceso 20:30 h. Ahorro €12/p.' },
+      { name:'Thyssen-Bornemisza', saving:13, tags:['free'], h31:'10:00–15:00', h1:'Cerrado', h4:'12:00–16:00 (Gratis)', h6:'Cerrado', note:'Gratis todos los lunes de 12:00 a 16:00 h. Ahorro €13/p.' },
+      { name:'Palacio Real de Madrid', saving:18, tags:['free','passport'], h31:'10:00–15:00', h1:'Cerrado', h4:'16:00–18:00 (Gratis)', h6:'Cerrado', note:'Gratis lun–jue 16–18h UE/iberoamericanos. Pasaporte físico obligatorio. Ahorro €18/p.' },
+      { name:'Museo Sefardí / Greco (Toledo)', saving:6, tags:['free'], h31:'Consultar', h1:'Cerrado', h4:'Dom 3 ene 10:00–15:00 (Gratis)', h6:'Cerrado', note:'Ahorro €6/p en domingo.' },
+      { name:'El infierno de Dante (Fund. Canal)', saving:0, tags:['free','temp5'], h31:'11:00–15:00', h1:'Cerrado', h4:'11:00–20:00 (Sáb 2)', h6:'Cerrado (termina 5 ene)', note:'Sin reserva. Mateo Inurria 2 (Metro Plaza de Castilla).' },
+      { name:'Harry Potter (Palacio de Cibeles)', saving:0, tags:['free','passport','temp5'], h31:'11:00–15:00', h1:'17:00–21:00 (sin talleres)', h4:'11:00–21:00 (Sáb 2)', h6:'Cerrado (termina 5 ene)', note:'Gratis con reserva previa obligatoria en Fever.' }
+    ];
+
+    const ALERTS = [
+      { cat:'cierres', sev:'coral', title:'Mercadillo Plaza Mayor cierra 31 dic 21:00 h', desc:'El tradicional mercadillo navideño termina en Nochevieja.', action:'Visítalo la tarde del 31 de diciembre antes de las 21:00 h.' },
+      { cat:'cierres', sev:'coral', title:'Souvenirs el 4 ene, no el 6 ene', desc:'El día de Reyes (6 de enero) casi todo el comercio permanece cerrado.', action:'Realiza todas tus compras de recuerdos la mañana del lunes 4.' },
+      { cat:'cierres', sev:'gold', title:'Exposiciones Dante y HP hasta el 5 ene', desc:'Ambas exposiciones gratuitas concluyen la víspera de Reyes.', action:'Hazlas el sábado 2 de enero (y lleva reserva Fever para HP).' },
+      { cat:'transporte', sev:'coral', title:'Línea 6 de Metro cortada hasta 4 ene', desc:'Obras en el arco circular afectan al acceso directo a Plaza Elíptica.', action:'Usa el autobús sustitutivo gratuito (cada 4–5 min) para ir a Toledo el 3 ene.' },
+      { cat:'transporte', sev:'coral', title:'Estación Sol cerrada 30–31 dic', desc:'Cierre por control de aforo para las preuvas y las campanadas.', action:'Baja en Callao, Ópera, Sevilla o Gran Vía y camina.' },
+      { cat:'transporte', sev:'gold', title:'EMT 203 no entra en bonos', desc:'El Bus Exprés al aeropuerto cuesta €5.00 aparte del Abono o Metrobús.', action:'Págalo con tarjeta contactless o efectivo al subir al bus.' },
+      { cat:'transporte', sev:'blue', title:'Cabalgata: cortes de tráfico el 5 ene', desc:'Desde las 17:30 h el eje Castellana–Cibeles queda cerrado a coches y buses.', action:'Muévete exclusivamente en Metro (L10, L2 o L1).' },
+      { cat:'multas', sev:'coral', title:'Validar y conservar Tarjeta Multi', desc:'Las inspecciones de Metro/EMT sancionan con multas de hasta €80.', action:'No tires los billetes ni salgas antes de pasar tornos; valida siempre al entrar.' },
+      { cat:'multas', sev:'coral', title:'Prohibido alcohol en vía pública (botellón)', desc:'Sanciones desde €600 en todo Madrid, especialmente vigilado en Nochevieja.', action:'Consume únicamente dentro de bares, terrazas autorizadas o tu alojamiento.' },
+      { cat:'multas', sev:'gold', title:'Limpieza y fumar en terrazas', desc:'Arrojar colillas o envases al suelo y fumar donde no está permitido conlleva multa.', action:'Usa papeleras y consulta al camarero antes de encender cigarrillos en terraza.' },
+      { cat:'precios', sev:'gold', title:'Evitar conversión dinámica (DCC)', desc:'Si el datáfono ofrece cobrar en tu moneda local (COP/USD), añade comisiones del 4–8%.', action:'Elige SIEMPRE pagar en EUROS (EUR) en cajeros y datáfonos.' },
+      { cat:'precios', sev:'gold', title:'Cartas y suplemento terraza', desc:'En Plaza Mayor y Zocodover pueden aplicar suplemento de terraza o cobrar pan/agua sin avisar.', action:'Revisa siempre la carta exterior antes de sentarte.' },
+      { cat:'precios', sev:'coral', title:'Evitar taxis no oficiales en Barajas', desc:'Conductores pirata captan turistas en llegadas con tarifas infladas.', action:'Usa el EMT 203 (€5), Cercanías o la parada oficial de taxis (tarifa fija €33).' },
+      { cat:'seguridad', sev:'blue', title:'Pasaporte físico en Palacio Real', desc:'La gratuidad UE/iberoamericanos exige acreditar nacionalidad en taquilla.', action:'Lleva pasaporte físico original (no suelen aceptar foto en el móvil).' },
+      { cat:'seguridad', sev:'coral', title:'Carteristas y últimos accesos museos', desc:'Mayor riesgo en Sol, Metro L1 y mercados. Los museos cortan cola 30 min antes.', action:'Lleva mochila/bolso hacia delante y llega 30–40 min antes del cierre.' }
+    ];
+
+    /* =====================================================================
+       ESTADO PERSISTIDO EN LOCALSTORAGE
+       ===================================================================== */
+    const STORAGE_KEY = 'madrid_2026_state_v1';
+    const defaultState = {
+      theme: 'dark',
+      travelers: 2,
+      activeTab: 'itinerario',
+      activeDay: 'd1',
+      checked: {},
+      toledoMode: 'bus', // bus (€6.55) vs train (€11.00)
+      segoviaMode: 'bus', // bus (€7.50) vs train (€8.60)
+      shareMulti: false,
+      expenses: []
+    };
+    let state = { ...defaultState };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && typeof saved === 'object') state = { ...defaultState, ...saved };
+    } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    function fmt(n) { return '€' + Number(n).toFixed(2); }
+
+    function getItemCost(item) {
+      let c = item.cost;
+      if (item.modeKey === 'toledoIda' || item.modeKey === 'toledoVuelta') {
+        c = state.toledoMode === 'train' ? 11.00 : 6.55;
+      }
+      if (item.modeKey === 'segoviaIda' || item.modeKey === 'segoviaVuelta') {
+        c = state.segoviaMode === 'train' ? 8.60 : 7.50;
+      }
+      return c;
+    }
+
+    function getTotals() {
+      let perPerson = 0;
+      const byCat = { Comida:0, Transporte:0, Entradas:0, Compras:0 };
+      const byDay = [];
+      ITINERARY.forEach(d => {
+        let daySum = 0;
+        d.items.forEach(it => {
+          const c = getItemCost(it);
+          perPerson += c;
+          daySum += c;
+          byCat[it.cat] = (byCat[it.cat] || 0) + c;
+        });
+        byDay.push({ label: d.label, short: d.shortDate, total: daySum * state.travelers });
+      });
+      const multiDiscount = state.shareMulti ? Math.max(0, state.travelers - 1) * 2.50 : 0;
+      const totalGroup = perPerson * state.travelers - multiDiscount;
+      return { perPerson, totalGroup, multiDiscount, byCat, byDay };
+    }
+
+    /* =====================================================================
+       RENDERIZADORES
+       ===================================================================== */
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('themeIcon').innerHTML = state.theme === 'dark'
+        ? '<use href="#ic-sun"/>' : '<use href="#ic-moon"/>';
+    }
+
+    function updateCountdown() {
+      const target = new Date('2026-12-31T15:00:00+01:00').getTime();
+      const now = Date.now();
+      const diff = target - now;
+      const el = document.getElementById('countdownText');
+      if (diff <= 0) {
+        el.textContent = 'En viaje por Madrid';
+        el.className = 'badge green';
+      } else {
+        const days = Math.floor(diff / 86400000);
+        const hrs = Math.floor((diff % 86400000) / 3600000);
+        el.textContent = `Faltan ${days} d y ${hrs} h`;
+        el.className = 'badge blue';
+      }
+    }
+
+    function renderKPIs() {
+      const { perPerson, totalGroup, multiDiscount } = getTotals();
+      document.getElementById('travelerCount').textContent = state.travelers;
+      document.getElementById('kpiTotalGroup').textContent = fmt(totalGroup);
+      document.getElementById('kpiTotalPerPerson').textContent = multiDiscount > 0
+        ? `${fmt(totalGroup / state.travelers)} / p (ahorro Multi ${fmt(multiDiscount)})`
+        : `${fmt(perPerson)} / persona`;
+      document.getElementById('kpiSavingsGroup').textContent = `${fmt(64 * state.travelers)} en grupo`;
+      document.getElementById('museumSavingsTotal').textContent = `€64.00 / persona (${fmt(64 * state.travelers)} grupo)`;
+    }
+
+    function renderProgress() {
+      let total = 0, done = 0;
+      ITINERARY.forEach(d => d.items.forEach(it => { total++; if (state.checked[it.id]) done++; }));
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('progressText').textContent = `Progreso: ${done} / ${total} actividades (${pct}%)`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+    }
+
+    function renderItinerary() {
+      const sel = document.getElementById('daySelector');
+      sel.innerHTML = ITINERARY.map(d => {
+        const dayCost = d.items.reduce((s, it) => s + getItemCost(it), 0);
+        return `
+          <button class="day-pill ${d.id === state.activeDay ? 'active' : ''}" onclick="selectDay('${d.id}')">
+            <div class="dp-num">${d.label}</div>
+            <div class="dp-date">${d.shortDate}</div>
+            <div class="dp-cost">${fmt(dayCost)}/p</div>
+          </button>`;
+      }).join('');
+
+      const day = ITINERARY.find(d => d.id === state.activeDay) || ITINERARY[0];
+      const dayCost = day.items.reduce((s, it) => s + getItemCost(it), 0);
+      document.getElementById('dayBanner').innerHTML = `
+        <div class="day-banner">
+          ${BANNERS[day.id] || ''}
+          <div class="banner-content">
+            <span class="badge gold">${day.label} · ${day.shortDate} · ${fmt(dayCost)}/p</span>
+            <h2>${day.title}</h2>
+            <p>${day.subtitle}</p>
+          </div>
+        </div>`;
+
+      document.getElementById('dayAlerts').innerHTML = (day.alerts || []).map(a => `
+        <div class="day-alert">
+          <svg class="svg-icon sm"><use href="#ic-alert"/></svg>
+          <span>${a}</span>
+        </div>`).join('');
+
+      document.getElementById('dayTimeline').innerHTML = day.items.map(it => {
+        const isDone = !!state.checked[it.id];
+        const c = getItemCost(it);
+        const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(it.place + ' Madrid');
+        return `
+          <article class="step-card ${isDone ? 'done' : ''}">
+            <div class="step-top">
+              <button class="check-box" onclick="toggleCheck('${it.id}')" aria-label="Marcar completado">
+                <svg class="svg-icon sm"><use href="#ic-check"/></svg>
+              </button>
+              <div class="step-body">
+                <div class="step-meta">
+                  <span class="badge blue"><svg class="svg-icon sm"><use href="#ic-clock"/></svg>${it.time}</span>
+                  <span class="badge ${c === 0 ? 'green' : 'gold'}">${c === 0 ? 'Gratis' : fmt(c) + '/p · ' + fmt(c * state.travelers) + ' grupo'}</span>
+                  <span class="badge neutral">${it.cat}</span>
+                </div>
+                <div class="step-title">${it.title}</div>
+                <div class="step-details">
+                  <div class="step-row"><svg class="svg-icon sm"><use href="#ic-pin"/></svg><span><strong>A dónde ir:</strong> ${it.place}</span></div>
+                  <div class="step-row"><svg class="svg-icon sm"><use href="#ic-train"/></svg><span><strong>En qué ir:</strong> ${it.transport}</span></div>
+                </div>
+                <div class="step-note">${it.note}</div>
+                <div class="step-actions">
+                  <a class="btn btn-outline" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">
+                    <svg class="svg-icon sm"><use href="#ic-ext"/></svg>Abrir Maps
+                  </a>
+                  <button class="btn btn-outline" onclick="toggleAlt('${it.id}')">
+                    <svg class="svg-icon sm"><use href="#ic-swap"/></svg>Alternativa
+                  </button>
+                </div>
+                <div class="alt-panel" id="alt-${it.id}"><strong>Alternativa recomendada:</strong> ${it.alt}</div>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function renderMapControls() {
+      document.getElementById('toledoBusBtn').classList.toggle('active', state.toledoMode === 'bus');
+      document.getElementById('toledoTrainBtn').classList.toggle('active', state.toledoMode === 'train');
+      document.getElementById('segoviaBusBtn').classList.toggle('active', state.segoviaMode === 'bus');
+      document.getElementById('segoviaTrainBtn').classList.toggle('active', state.segoviaMode === 'train');
+      updateMetroCalc();
+    }
+
+    function updateMetroCalc() {
+      const trips = parseInt(document.getElementById('tripsRange').value, 10);
+      const mbPacks = Math.ceil(trips / 10);
+      const mbCost = mbPacks * 7.30;
+      const abonoCost = 43.20;
+      document.getElementById('tripsLabel').textContent = `${trips} viajes / persona`;
+      const badge = document.getElementById('metroRecBadge');
+      const txt = document.getElementById('metroCompareText');
+      if (mbCost <= abonoCost) {
+        badge.textContent = 'Conviene Metrobús 10';
+        badge.className = 'badge green';
+        txt.textContent = `${mbPacks} recarga(s) de Metrobús 10 = ${fmt(mbCost)} frente a ${fmt(abonoCost)} del Abono Turístico 7 días. Ahorras ${fmt(abonoCost - mbCost)}/p.`;
+      } else {
+        badge.textContent = 'Conviene Abono 7 días';
+        badge.className = 'badge gold';
+        txt.textContent = `Abono Turístico 7 días (${fmt(abonoCost)}) sale mejor que ${mbPacks} recargas de Metrobús 10 (${fmt(mbCost)}). Ahorras ${fmt(mbCost - abonoCost)}/p.`;
+      }
+    }
+
+    let currentMuseumFilter = 'all';
+    function renderMuseums() {
+      const list = MUSEUMS.filter(m => currentMuseumFilter === 'all' || m.tags.includes(currentMuseumFilter));
+      document.getElementById('museumGrid').innerHTML = list.map(m => `
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px">
+            <h3 style="font-size:1rem;font-weight:800">${m.name}</h3>
+            ${m.saving > 0 ? `<span class="badge green">Ahorras €${m.saving}/p</span>` : `<span class="badge blue">Gratis</span>`}
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:0.78rem;margin-bottom:10px">
+            <div style="background:var(--surface-solid);padding:6px 8px;border-radius:8px;border:1px solid var(--border)"><strong>31 dic:</strong> ${m.h31}</div>
+            <div style="background:var(--surface-solid);padding:6px 8px;border-radius:8px;border:1px solid var(--border)"><strong>1 ene:</strong> ${m.h1}</div>
+            <div style="background:var(--surface-solid);padding:6px 8px;border-radius:8px;border:1px solid var(--border)"><strong>4 ene / Dom:</strong> ${m.h4}</div>
+            <div style="background:var(--surface-solid);padding:6px 8px;border-radius:8px;border:1px solid var(--border)"><strong>6 ene:</strong> ${m.h6}</div>
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-soft)">${m.note}</p>
+        </article>`).join('');
+    }
+
+    let currentAlertCat = 'all';
+    function renderAlerts() {
+      const q = (document.getElementById('alertSearch').value || '').toLowerCase();
+      const list = ALERTS.filter(a => {
+        const matchCat = currentAlertCat === 'all' || a.cat === currentAlertCat;
+        const matchQ = !q || (a.title + ' ' + a.desc + ' ' + a.action).toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      document.getElementById('alertGrid').innerHTML = list.length ? list.map(a => `
+        <article class="card">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+            <span class="badge ${a.sev}">${a.cat}</span>
+          </div>
+          <h3 style="font-size:0.96rem;font-weight:800;margin-bottom:6px">${a.title}</h3>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:8px">${a.desc}</p>
+          <div style="background:var(--green-bg);border-left:3px solid var(--green);padding:7px 10px;border-radius:0 8px 8px 0;font-size:0.8rem">
+            <strong>Qué hacer:</strong> ${a.action}
+          </div>
+        </article>`).join('') : `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-muted)">No hay alertas que coincidan con tu búsqueda.</div>`;
+    }
+
+    function renderBudget() {
+      const sw = document.getElementById('shareMultiSwitch');
+      sw.classList.toggle('on', state.shareMulti);
+      sw.setAttribute('aria-checked', String(state.shareMulti));
+
+      const { totalGroup, byCat, byDay } = getTotals();
+      const colors = { Comida:'#F4B942', Transporte:'#38BDF8', Entradas:'#34D399', Compras:'#FB7185' };
+      const catSum = Object.values(byCat).reduce((a, b) => a + b, 0) || 1;
+      let offset = 0;
+      const r = 56, circ = 2 * Math.PI * r;
+      let circles = '';
+      let legend = '';
+      Object.entries(byCat).forEach(([k, v]) => {
+        const pct = v / catSum;
+        const dash = pct * circ;
+        circles += `<circle cx="80" cy="80" r="${r}" fill="none" stroke="${colors[k]}" stroke-width="22" stroke-dasharray="${dash} ${circ}" stroke-dashoffset="${-offset}" transform="rotate(-90 80 80)"/>`;
+        offset += dash;
+        legend += `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:${colors[k]}"></span>${k}</span>
+          <strong>${fmt(v * state.travelers)}</strong>
+        </div>`;
+      });
+      document.getElementById('donutSvg').innerHTML = circles + `<text x="80" y="76" text-anchor="middle" fill="currentColor" font-family="Montserrat" font-size="14" font-weight="800">${fmt(totalGroup)}</text><text x="80" y="94" text-anchor="middle" fill="#94A3B8" font-family="Nunito" font-size="10">Grupo (${state.travelers})</text>`;
+      document.getElementById('donutLegend').innerHTML = legend;
+
+      const maxDay = Math.max(...byDay.map(d => d.total), 1);
+      document.getElementById('dayBars').innerHTML = byDay.map(d => `
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:3px">
+            <span><strong>${d.label}</strong> (${d.short})</span>
+            <strong>${fmt(d.total)}</strong>
+          </div>
+          <div class="progress-track" style="height:7px"><div class="progress-fill" style="width:${(d.total/maxDay)*100}%;background:var(--gold)"></div></div>
+        </div>`).join('');
+
+      const spent = state.expenses.reduce((s, e) => s + Number(e.amount), 0);
+      const rem = totalGroup - spent;
+      document.getElementById('budPlan').textContent = fmt(totalGroup);
+      document.getElementById('budSpent').textContent = fmt(spent);
+      document.getElementById('budRem').textContent = fmt(rem);
+      document.getElementById('budRem').style.color = rem >= 0 ? 'var(--green)' : 'var(--coral)';
+
+      document.getElementById('expenseList').innerHTML = state.expenses.length
+        ? state.expenses.map((e, idx) => `
+          <div class="toggle-row" style="padding:10px 12px">
+            <div>
+              <div style="font-weight:700;font-size:0.86rem">${e.desc}</div>
+              <div style="font-size:0.74rem;color:var(--text-muted)">${e.cat} · ${e.date}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <strong style="color:var(--gold)">${fmt(e.amount)}</strong>
+              <button class="icon-btn" style="width:30px;height:30px" onclick="deleteExpense(${idx})" aria-label="Eliminar gasto">
+                <svg class="svg-icon sm" style="color:var(--coral)"><use href="#ic-trash"/></svg>
+              </button>
+            </div>
+          </div>`).join('')
+        : `<p style="font-size:0.82rem;color:var(--text-muted);text-align:center;padding:8px 0">Aún no has registrado gastos reales.</p>`;
+    }
+
+    function renderAll() {
+      applyTheme();
+      updateCountdown();
+      renderKPIs();
+      renderProgress();
+      renderItinerary();
+      renderMapControls();
+      renderMuseums();
+      renderAlerts();
+      renderBudget();
+    }
+
+    /* =====================================================================
+       ACCIONES E INTERACCIÓN
+       ===================================================================== */
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+      document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === tabId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.selectDay = function(id) {
+      state.activeDay = id;
+      saveState();
+      renderItinerary();
+    };
+    window.toggleCheck = function(id) {
+      state.checked[id] = !state.checked[id];
+      saveState();
+      renderProgress();
+      renderItinerary();
+    };
+    window.toggleAlt = function(id) {
+      const el = document.getElementById('alt-' + id);
+      if (el) el.classList.toggle('open');
+    };
+    window.setMode = function(dest, mode) {
+      if (dest === 'toledo') state.toledoMode = mode;
+      if (dest === 'segovia') state.segoviaMode = mode;
+      saveState();
+      renderAll();
+      showToast(`Modo ${dest} actualizado a ${mode === 'train' ? 'Tren' : 'Bus'}`);
+    };
+    window.deleteExpense = function(idx) {
+      state.expenses.splice(idx, 1);
+      saveState();
+      renderBudget();
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+      });
+      document.getElementById('btnDecTravelers').addEventListener('click', () => {
+        if (state.travelers > 1) { state.travelers--; saveState(); renderAll(); }
+      });
+      document.getElementById('btnIncTravelers').addEventListener('click', () => {
+        if (state.travelers < 4) { state.travelers++; saveState(); renderAll(); }
+      });
+      document.getElementById('tripsRange').addEventListener('input', updateMetroCalc);
+      document.getElementById('shareMultiSwitch').addEventListener('click', () => {
+        state.shareMulti = !state.shareMulti;
+        saveState();
+        renderAll();
+        showToast(state.shareMulti ? 'Tarjeta Multi compartida activada' : 'Una Tarjeta Multi por viajero');
+      });
+
+      document.getElementById('museumFilters').addEventListener('click', e => {
+        const btn = e.target.closest('.chip');
+        if (!btn) return;
+        currentMuseumFilter = btn.dataset.filter;
+        document.querySelectorAll('#museumFilters .chip').forEach(c => c.classList.toggle('active', c === btn));
+        renderMuseums();
+      });
+
+      document.getElementById('alertFilters').addEventListener('click', e => {
+        const btn = e.target.closest('.chip');
+        if (!btn) return;
+        currentAlertCat = btn.dataset.cat;
+        document.querySelectorAll('#alertFilters .chip').forEach(c => c.classList.toggle('active', c === btn));
+        renderAlerts();
+      });
+      document.getElementById('alertSearch').addEventListener('input', renderAlerts);
+
+      document.getElementById('expenseForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const desc = document.getElementById('expDesc').value.trim();
+        const amount = parseFloat(document.getElementById('expAmount').value);
+        const cat = document.getElementById('expCat').value;
+        if (!desc || isNaN(amount)) return;
+        state.expenses.unshift({ desc, amount, cat, date: new Date().toLocaleDateString('es-ES') });
+        saveState();
+        e.target.reset();
+        renderBudget();
+        showToast('Gasto añadido');
+      });
+
+      document.getElementById('btnExportCsv').addEventListener('click', () => {
+        if (!state.expenses.length) { showToast('No hay gastos para exportar'); return; }
+        const rows = [['Fecha', 'Concepto', 'Categoria', 'Monto EUR'], ...state.expenses.map(e => [e.date, `"${e.desc}"`, e.cat, e.amount.toFixed(2)])];
+        const blob = new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'gastos_madrid_2026_2027.csv';
+        a.click();
+        showToast('CSV descargado');
+      });
+
+      switchTab(state.activeTab || 'itinerario');
+      renderAll();
+    });
+  </script>
+</body>
+</html>
